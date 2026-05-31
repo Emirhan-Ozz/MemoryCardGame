@@ -1,78 +1,220 @@
-body {
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #1e1e2f, #3a3a5f);
-    color: white;
+    color: #ffffff;
     text-align: center;
     min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(0, 255, 255, 0.28), transparent 32%),
+        radial-gradient(circle at top right, rgba(255, 0, 200, 0.28), transparent 34%),
+        radial-gradient(circle at bottom, rgba(130, 0, 255, 0.32), transparent 42%),
+        linear-gradient(135deg, #050013, #080028 45%, #020009);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 255, 0.08) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+}
+
+.page {
+    width: min(1180px, 94%);
+    margin: 0 auto;
+    padding: 34px 0 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero {
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    color: #00f5ff;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 0 0 12px #00f5ff;
 }
 
 h1 {
-    margin-top: 30px;
-    font-size: 42px;
+    margin-top: 8px;
+    font-size: clamp(38px, 7vw, 72px);
+    text-shadow: 0 0 16px #ff00d4, 0 0 28px #00f5ff;
 }
 
-.admin-panel {
-    width: 760px;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
+.subtitle {
+    color: #d8d8ff;
+    margin-top: 8px;
+    font-size: 17px;
 }
 
-.admin-panel h2 {
-    margin-top: 0;
+.layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+    gap: 20px;
+    align-items: stretch;
 }
 
-.admin-panel label {
-    margin-left: 10px;
-    font-weight: bold;
-}
-
-.admin-panel select,
-.admin-panel input {
-    padding: 8px;
-    border-radius: 8px;
-    border: none;
-    margin: 8px;
-    width: 90px;
-}
-
+.panel,
 .info {
-    margin: 20px;
+    background: rgba(7, 10, 35, 0.78);
+    border: 1px solid rgba(0, 245, 255, 0.38);
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.18), inset 0 0 22px rgba(255, 0, 212, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 22px;
 }
 
-.info p {
-    font-size: 20px;
+.panel h2 {
+    margin-bottom: 16px;
+    color: #ffffff;
+    text-shadow: 0 0 10px #00f5ff;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 245, 255, 0.55);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.09);
+    color: white;
+    font-size: 15px;
+}
+
+select option {
+    background: #080028;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
     font-weight: bold;
+    color: #dffcff;
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 button {
     padding: 12px 20px;
     border: none;
-    border-radius: 10px;
-    background-color: #ffcc00;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00f5ff, #ff00d4);
+    color: white;
     cursor: pointer;
     font-weight: bold;
     font-size: 16px;
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 button:hover {
-    background-color: #ffd633;
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(255, 0, 212, 0.62);
+}
+
+.secondary-btn {
+    background: linear-gradient(135deg, #8a2bff, #00d5ff);
+}
+
+.danger-btn {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #ff3b3b, #ff00a6);
+}
+
+.user-box {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+}
+
+.user-box strong {
+    color: #00f5ff;
+    font-size: 22px;
+    text-shadow: 0 0 10px #00f5ff;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.small-message {
+    margin-top: 12px;
+    min-height: 22px;
+    color: #ffeb7a;
+    font-weight: bold;
+}
+
+.rules-box {
+    margin: 16px 0;
+    display: grid;
+    gap: 8px;
+    color: #e8e8ff;
+}
+
+.joker-info {
+    color: #ffeb7a;
+    font-size: 14px;
+}
+
+.game-area {
+    margin-top: 24px;
+}
+
+.info {
+    margin: 0 auto 22px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.info p {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.info span {
+    color: #00f5ff;
 }
 
 .game-board {
-    width: 780px;
-    margin: 40px auto;
+    margin: 28px auto;
     display: grid;
-    grid-template-columns: repeat(6, 110px);
-    gap: 18px;
+    gap: 15px;
     justify-content: center;
 }
 
 .card {
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 100px;
     perspective: 1000px;
     cursor: pointer;
 }
@@ -81,7 +223,7 @@ button:hover {
     width: 100%;
     height: 100%;
     position: relative;
-    transition: transform 0.6s;
+    transition: transform 0.55s;
     transform-style: preserve-3d;
 }
 
@@ -95,40 +237,103 @@ button:hover {
     width: 100%;
     height: 100%;
     position: absolute;
-    border-radius: 16px;
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     backface-visibility: hidden;
     font-weight: bold;
+    border: 1px solid rgba(255,255,255,0.14);
 }
 
 .card-front {
-    background: #222;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.24), rgba(255, 0, 212, 0.24));
     color: white;
     font-size: 42px;
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.32);
 }
 
 .card-back {
-    background: white;
-    color: #222;
+    background: rgba(255, 255, 255, 0.94);
+    color: #111;
     transform: rotateY(180deg);
+    box-shadow: 0 0 18px rgba(255, 0, 212, 0.35);
 }
 
 .card-back img {
-    width: 70px;
-    height: 70px;
+    width: 68px;
+    height: 68px;
     object-fit: contain;
 }
 
+.card-back .joker {
+    font-size: 44px;
+}
+
 .card.matched .card-back {
-    background: #4caf50;
+    background: linear-gradient(135deg, #23ffb6, #00f5ff);
 }
 
 #message {
     font-size: 24px;
     font-weight: bold;
     margin-top: 20px;
+    min-height: 34px;
+    color: #ffeb7a;
+    text-shadow: 0 0 12px rgba(255, 235, 122, 0.5);
+}
+
+.leaderboard-panel {
+    margin: 26px auto 0;
+    max-width: 760px;
+}
+
+.leaderboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.leaderboard-header select {
+    max-width: 140px;
+}
+
+.leaderboard-list {
+    list-style-position: inside;
+    display: grid;
+    gap: 10px;
+    text-align: left;
+}
+
+.leaderboard-list li {
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.leaderboard-list .rank-name {
+    font-weight: bold;
+}
+
+.leaderboard-list .gold {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.34), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 215, 0, 0.7);
+}
+
+.leaderboard-list .silver {
+    background: linear-gradient(135deg, rgba(192, 192, 192, 0.32), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(220, 220, 220, 0.7);
+}
+
+.leaderboard-list .bronze {
+    background: linear-gradient(135deg, rgba(205, 127, 50, 0.36), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(205, 127, 50, 0.7);
 }
 
 #confettiCanvas {
@@ -136,4 +341,155 @@ button:hover {
     inset: 0;
     pointer-events: none;
     z-index: 999;
+}
+
+@media (max-width: 760px) {
+    .layout,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        width: 76px;
+        height: 76px;
+    }
+
+    .card-back img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .game-board {
+        gap: 10px;
+    }
+
+    .leaderboard-header {
+        flex-direction: column;
+    }
+}
+
+
+/* Yeni ekran akışı ve oyun yerleşimi */
+.screen {
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+.auth-screen,
+.settings-screen {
+    display: flex;
+    justify-content: center;
+}
+
+.settings-card {
+    width: min(560px, 100%);
+}
+
+.game-layout {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+    align-items: start;
+}
+
+.game-area {
+    margin-top: 0;
+    min-width: 0;
+}
+
+.game-board-wrap {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-board {
+    margin: 0 auto;
+}
+
+.card {
+    width: 112px;
+    height: 112px;
+}
+
+.card-back img {
+    width: 78px;
+    height: 78px;
+}
+
+.leaderboard-panel {
+    margin: 0;
+    max-width: none;
+    position: sticky;
+    top: 22px;
+    max-height: calc(100vh - 44px);
+    overflow: auto;
+}
+
+.leaderboard-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.user-box {
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(0, 245, 255, 0.25);
+}
+
+@media (max-width: 1080px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .leaderboard-panel {
+        position: static;
+        max-height: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .card {
+        width: 82px;
+        height: 82px;
+    }
+
+    .card-back img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .game-board-wrap {
+        min-height: 450px;
+    }
+}
+
+.game-board {
+    --card-size: 112px;
+}
+
+@media (max-width: 760px) {
+    .game-board {
+        --card-size: 82px;
+    }
+}
+
+/* Ayrı giriş / kayıt ekranı */
+.auth-panel {
+    width: min(520px, 100%);
+}
+
+.auth-hint {
+    color: #d8d8ff;
+    margin: -4px 0 16px;
+    line-height: 1.45;
+}
+
+.form-stack {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 14px;
 }

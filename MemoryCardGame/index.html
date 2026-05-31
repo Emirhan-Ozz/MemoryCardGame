@@ -2,43 +2,116 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory Card Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="page">
+        <header class="hero">
+            <p class="eyebrow">Neon Hafıza Oyunu</p>
+            <h1>Memory Card Game</h1>
+            <p class="subtitle">Giriş yap, oyun tipini seç, kartları eşleştir ve leaderboard'da yüksel.</p>
+        </header>
 
-    <h1>Memory Card Game</h1>
+        <main class="screen auth-screen" id="authScreen">
+            <section class="panel auth-panel" id="loginPanel">
+                <h2>Giriş Yap</h2>
+                <p class="auth-hint">Hesabın varsa kullanıcı adı ve şifrenle giriş yap.</p>
 
-    <div class="admin-panel">
-        <h2>Admin Paneli</h2>
+                <div class="form-stack">
+                    <input type="text" id="loginUsernameInput" placeholder="Kullanıcı adı" autocomplete="username">
+                    <input type="password" id="loginPasswordInput" placeholder="Şifre" autocomplete="current-password">
+                </div>
 
-        <label>Kart Çifti Sayısı:</label>
-        <select id="pairCount">
-            <option value="6">6 Çift</option>
-            <option value="8">8 Çift</option>
-            <option value="12">12 Çift</option>
-            <option value="18" selected>18 Çift</option>
-        </select>
+                <div class="button-row">
+                    <button id="loginBtn">Giriş Yap</button>
+                    <button id="showRegisterBtn" class="secondary-btn">Kayıt Ol</button>
+                </div>
 
-        <label>Hamle Limiti:</label>
-        <input type="number" id="moveLimit" value="90">
+                <p id="authMessage" class="small-message"></p>
+            </section>
 
-        <label>Kaç Yanlışta Karıştırılsın:</label>
-        <input type="number" id="shuffleLimit" value="10">
+            <section class="panel auth-panel hidden" id="registerPanel">
+                <h2>Kayıt Ol</h2>
+                <p class="auth-hint">Üye değilsen önce hesap oluştur, sonra giriş ekranından giriş yap.</p>
 
-        <button id="applySettingsBtn">Ayarları Uygula</button>
+                <div class="form-stack">
+                    <input type="text" id="registerUsernameInput" placeholder="Yeni kullanıcı adı" autocomplete="username">
+                    <input type="password" id="registerPasswordInput" placeholder="Yeni şifre" autocomplete="new-password">
+                    <input type="password" id="registerPasswordAgainInput" placeholder="Şifre tekrar" autocomplete="new-password">
+                </div>
+
+                <div class="button-row">
+                    <button id="registerBtn">Kaydı Tamamla</button>
+                    <button id="showLoginBtn" class="secondary-btn">Giriş Ekranına Dön</button>
+                </div>
+
+                <p id="registerMessage" class="small-message"></p>
+            </section>
+        </main>
+
+        <main class="screen settings-screen hidden" id="settingsScreen">
+            <section class="panel settings-panel settings-card">
+                <div id="userBox" class="user-box">
+                    <p>Giriş yapan kullanıcı:</p>
+                    <strong id="activeUser">-</strong>
+                    <button id="logoutBtn" class="danger-btn">Çıkış Yap</button>
+                </div>
+
+                <h2>Oyun Ayarları</h2>
+
+                <label for="boardSize">Oyun Boyutu</label>
+                <select id="boardSize">
+                    <option value="3">3x3</option>
+                    <option value="4" selected>4x4</option>
+                    <option value="5">5x5</option>
+                    <option value="6">6x6</option>
+                </select>
+
+                <div class="rules-box">
+                    <p>Shuffle sınırı: <strong id="shuffleRuleText">7</strong> yanlış</p>
+                    <p>Oyun bitiş sınırı: <strong id="wrongRuleText">20</strong> yanlış</p>
+                    <p id="jokerInfo" class="joker-info hidden">3x3 için 1 joker kart vardır. Joker açılınca otomatik eşleşir.</p>
+                </div>
+
+                <button id="startGameBtn">Oyunu Başlat</button>
+            </section>
+        </main>
+
+        <main class="game-layout hidden" id="gameScreen">
+            <section class="game-area">
+                <div class="info">
+                    <p>Hamle: <span id="moves">0</span></p>
+                    <p>Yanlış: <span id="wrongMoves">0</span></p>
+                    <p>Süre: <span id="time">0</span> sn</p>
+                    <p>Boyut: <span id="sizeText">4x4</span></p>
+                    <button id="restartBtn">Yeniden Başlat</button>
+                    <button id="backSettingsBtn" class="secondary-btn">Ayarlar</button>
+                </div>
+
+                <div class="game-board-wrap">
+                    <div class="game-board" id="gameBoard"></div>
+                </div>
+
+                <p id="message"></p>
+            </section>
+
+            <aside class="panel leaderboard-panel">
+                <div class="leaderboard-header">
+                    <h2>Leaderboard</h2>
+                    <select id="leaderboardSize">
+                        <option value="3">3x3</option>
+                        <option value="4" selected>4x4</option>
+                        <option value="5">5x5</option>
+                        <option value="6">6x6</option>
+                    </select>
+                </div>
+
+                <ol id="leaderboardList" class="leaderboard-list"></ol>
+            </aside>
+        </main>
     </div>
-
-    <div class="info">
-        <p>Hamle: <span id="moves">0</span></p>
-        <p>Süre: <span id="time">0</span> sn</p>
-        <p>En İyi Skor: <span id="bestScore">Yok</span></p>
-        <button id="restartBtn">Yeniden Başlat</button>
-    </div>
-
-    <div class="game-board" id="gameBoard"></div>
-
-    <p id="message"></p>
 
     <canvas id="confettiCanvas"></canvas>
 
