@@ -38,6 +38,8 @@ let repeatedWrong = 0;
 let seconds = 0;
 let timer = null;
 let confettiAnimation = null;
+let confettiTimeout = null;
+let pendingTimeouts = [];
 let boardSize = 4;
 
 let gameBoard = document.getElementById("gameBoard");
@@ -176,6 +178,7 @@ function loginUser() {
 
 function logoutUser() {
     clearInterval(timer);
+    cancelPending();
     stopConfetti();
     localStorage.removeItem("mcgCurrentUser");
     updateAuthUI();
@@ -263,6 +266,7 @@ function showScreen(screenName) {
 
 function openSettingsScreen() {
     clearInterval(timer);
+    cancelPending();
     stopConfetti();
     message.textContent = "";
     showScreen("settings");
@@ -337,9 +341,12 @@ function renderLeaderboard() {
         }
 
         item.innerHTML = `
-            <span class="rank-name">${index + 1}. ${medal} ${record.username}</span>
+            <span class="rank-name"></span>
             <span>${record.moves} hamle | ${record.seconds} sn</span>
         `;
+
+        // Kullanıcı adı HTML olarak yorumlanmasın diye metin olarak yazılır.
+        item.querySelector(".rank-name").textContent = `${index + 1}. ${medal} ${record.username}`;
 
         leaderboardList.appendChild(item);
     });
@@ -352,6 +359,24 @@ function updateRuleTexts() {
     shuffleRuleText.textContent = selectedRule.shuffleLimit;
     wrongRuleText.textContent = selectedRule.wrongLimit;
     jokerInfo.classList.toggle("hidden", selectedSize !== 3);
+}
+
+// Kart kapatma, karıştırma ve kaybetme gecikmeli çalışır. Oyun yeniden başlarsa
+// bekleyenler iptal edilir, yoksa eski oyunun işi yeni oyuna karışır.
+function runLater(action, delay) {
+    pendingTimeouts.push(setTimeout(action, delay));
+}
+
+function cancelPending() {
+    pendingTimeouts.forEach(clearTimeout);
+    pendingTimeouts = [];
+}
+
+function shuffleArray(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+    }
 }
 
 function prepareCards() {
@@ -369,12 +394,6 @@ function prepareCards() {
     if (totalCards % 2 === 1) {
         cards.push({ id: "joker", value: "joker", type: "joker" });
     }
-}
-
-function shuffleCards() {
-    cards.sort(function () {
-        return Math.random() - 0.5;
-    });
 }
 
 function createBoard() {
@@ -407,11 +426,12 @@ function createBoard() {
     sizeText.textContent = boardSize + "x" + boardSize;
 
     clearInterval(timer);
+    cancelPending();
     stopConfetti();
     updateRuleTexts();
 
     prepareCards();
-    shuffleCards();
+    shuffleArray(cards);
 
     gameBoard.style.gridTemplateColumns = "repeat(" + boardSize + ", var(--card-size))";
 
@@ -487,11 +507,11 @@ function checkMatch() {
         wrongMovesText.textContent = wrongMoves;
 
         if (wrongMoves >= boardRules[boardSize].wrongLimit) {
-            setTimeout(endGameAsLost, 650);
+            runLater(endGameAsLost, 650);
             return;
         }
 
-        setTimeout(function () {
+        runLater(function () {
             firstCard.classList.remove("open");
             secondCard.classList.remove("open");
             resetCards();
@@ -538,7 +558,7 @@ function shuffleBoard() {
         card.style.opacity = "0";
     });
 
-    setTimeout(function () {
+    runLater(function () {
         let remainingData = unmatchedCards.map(function (card) {
             return {
                 value: card.dataset.value,
@@ -547,9 +567,7 @@ function shuffleBoard() {
             };
         });
 
-        remainingData.sort(function () {
-            return Math.random() - 0.5;
-        });
+        shuffleArray(remainingData);
 
         unmatchedCards.forEach(function (card, index) {
             card.dataset.value = remainingData[index].value;
@@ -617,9 +635,7 @@ function startConfetti() {
 
     drawConfetti();
 
-    setTimeout(function () {
-        stopConfetti();
-    }, 4000);
+    confettiTimeout = setTimeout(stopConfetti, 4000);
 }
 
 function stopConfetti() {
@@ -627,6 +643,7 @@ function stopConfetti() {
     if (!canvas) return;
 
     let ctx = canvas.getContext("2d");
+    clearTimeout(confettiTimeout);
     cancelAnimationFrame(confettiAnimation);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
